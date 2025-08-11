@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clailton - Desenvolvedor Full-Stack</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins e Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Estilos personalizados para complementar o Tailwind */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #0a192f; /* Azul marinho profundo - a base da "aura" */
+            color: #ccd6f6; /* Cor de texto suave */
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .accent-color {
+            color: #64ffda; /* Verde ciano - cor de destaque vibrante */
+        }
+        .bg-accent {
+            background-color: #64ffda;
+        }
+        .border-accent {
+            border-color: #64ffda;
+        }
+        .btn {
+            @apply px-6 py-3 border-2 rounded-md font-semibold transition-all duration-300 ease-in-out;
+        }
+        .btn-primary {
+            @apply bg-accent text-slate-900 border-accent hover:bg-transparent hover:text-accent;
+        }
+        .btn-secondary {
+            @apply text-accent border-accent hover:bg-accent hover:text-slate-900;
+        }
+        /* Efeito de "aura" para os cards */
+        .card-aura {
+            @apply bg-slate-800 rounded-lg shadow-lg transition-all duration-300 ease-in-out;
+            box-shadow: 0 0 5px rgba(100, 255, 218, 0.2);
+        }
+        .card-aura:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.3);
+        }
+        /* Fundo com gradiente sutil para a seção Hero */
+        .hero-bg {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Partículas animadas para o fundo (a "aura" do sistema) */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .content-z-index {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho -->
+    <header class="bg-slate-900/50 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">Clailton<span class="accent-color">.</span></a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#sobre" class="hover:accent-color transition-colors">Sobre</a>
+                <a href="#habilidades" class="hover:accent-color transition-colors">Habilidades</a>
+                <a href="#projetos" class="hover:accent-color transition-colors">Projetos</a>
+                <a href="#contato" class="hover:accent-color transition-colors">Contato</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800">
+            <a href="#sobre" class="block py-2 px-4 text-sm hover:bg-slate-700">Sobre</a>
+            <a href="#habilidades" class="block py-2 px-4 text-sm hover:bg-slate-700">Habilidades</a>
+            <a href="#projetos" class="block py-2 px-4 text-sm hover:bg-slate-700">Projetos</a>
+            <a href="#contato" class="block py-2 px-4 text-sm hover:bg-slate-700">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção Hero: A primeira impressão -->
+        <section id="hero" class="hero-bg min-h-screen flex items-center">
+            <div id="particles-js"></div>
+            <div class="container mx-auto px-6 content-z-index">
+                <div class="max-w-4xl">
+                    <p class="text-lg accent-color mb-4">Olá, meu nome é</p>
+                    <h1 class="text-5xl md:text-7xl font-bold text-slate-100">Clailton.</h1>
+                    <h2 class="text-4xl md:text-6xl font-bold text-slate-400 mt-2">Eu construo soluções para a web.</h2>
+                    <p class="mt-6 max-w-2xl text-slate-400">
+                        Sou um desenvolvedor full-stack apaixonado por criar software robusto e escalável. Minha especialidade é transformar ideias complexas em experiências digitais intuitivas e eficientes, utilizando as tecnologias mais modernas do mercado.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#projetos" class="btn btn-primary text-center">Ver Meus Projetos</a>
+                        <a href="#contato" class="btn btn-secondary text-center">Entrar em Contato</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre Mim -->
+        <section id="sobre" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12">Sobre Mim<span class="accent-color">.</span></h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-2/3">
+                        <p class="mb-4">
+                            Desde que escrevi minha primeira linha de código, soube que havia encontrado minha vocação. A capacidade de criar algo do zero, resolver problemas lógicos e ver o impacto direto do meu trabalho na vida das pessoas é o que me move diariamente.
+                        </p>
+                        <p class="mb-4">
+                            Com uma base sólida tanto em **frontend** quanto em **backend**, consigo navegar por todo o ciclo de vida de um projeto, desde a concepção da interface até a arquitetura do banco de dados e a implementação da lógica de negócios. Sou um defensor de código limpo, testes automatizados e práticas de desenvolvimento ágil.
+                        </p>
+                        <p>
+                            Fora do mundo do código, gosto de me manter atualizado sobre as novas tendências tecnológicas, ler sobre arquitetura de software e colaborar em projetos open-source.
+                        </p>
+                    </div>
+                    <div class="md:w-1/3 flex justify-center">
+                        <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-accent shadow-lg">
+                            <!-- IMPORTANTE: Substitua pela URL da sua foto profissional -->
+                            <img src="https://placehold.co/400x400/0a192f/64ffda?text=Sua+Foto" alt="Foto profissional de Clailton" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Habilidades -->
+        <section id="habilidades" class="py-20 bg-slate-900/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12">Arsenal Tecnológico<span class="accent-color">.</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Categoria: Frontend -->
+                    <div class="card-aura p-6">
+                        <h3 class="text-2xl font-bold mb-4 accent-color">Frontend</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><i class="fab fa-react mr-3 text-xl accent-color"></i> React.js & Next.js</li>
+                            <li class="flex items-center"><i class="fab fa-vuejs mr-3 text-xl accent-color"></i> Vue.js</li>
+                            <li class="flex items-center"><i class="fab fa-angular mr-3 text-xl accent-color"></i> Angular</li>
+                            <li class="flex items-center"><i class="fab fa-js-square mr-3 text-xl accent-color"></i> JavaScript (ES6+) & TypeScript</li>
+                            <li class="flex items-center"><i class="fab fa-html5 mr-3 text-xl accent-color"></i> HTML5 & CSS3</li>
+                            <li class="flex items-center"><i class="fab fa-sass mr-3 text-xl accent-color"></i> Tailwind CSS & Sass</li>
+                        </ul>
+                    </div>
+                    <!-- Categoria: Backend -->
+                    <div class="card-aura p-6">
+                        <h3 class="text-2xl font-bold mb-4 accent-color">Backend</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><i class="fab fa-node-js mr-3 text-xl accent-color"></i> Node.js & Express.js</li>
+                            <li class="flex items-center"><i class="fab fa-python mr-3 text-xl accent-color"></i> Python (Django, Flask)</li>
+                            <li class="flex items-center"><i class="fab fa-php mr-3 text-xl accent-color"></i> PHP & Laravel</li>
+                            <li class="flex items-center"><i class="fab fa-java mr-3 text-xl accent-color"></i> Java & Spring</li>
+                        </ul>
+                    </div>
+                    <!-- Categoria: Banco de Dados -->
+                    <div class="card-aura p-6">
+                        <h3 class="text-2xl font-bold mb-4 accent-color">Banco de Dados</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><i class="fas fa-database mr-3 text-xl accent-color"></i> PostgreSQL</li>
+                            <li class="flex items-center"><i class="fas fa-database mr-3 text-xl accent-color"></i> MySQL & MariaDB</li>
+                            <li class="flex items-center"><i class="fas fa-leaf mr-3 text-xl accent-color"></i> MongoDB</li>
+                            <li class="flex items-center"><i class="fas fa-fire mr-3 text-xl accent-color"></i> Firebase</li>
+                        </ul>
+                    </div>
+                    <!-- Categoria: DevOps & Ferramentas -->
+                    <div class="card-aura p-6">
+                        <h3 class="text-2xl font-bold mb-4 accent-color">DevOps & Ferramentas</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><i class="fab fa-git-alt mr-3 text-xl accent-color"></i> Git & GitHub</li>
+                            <li class="flex items-center"><i class="fab fa-docker mr-3 text-xl accent-color"></i> Docker</li>
+                            <li class="flex items-center"><i class="fab fa-aws mr-3 text-xl accent-color"></i> AWS (EC2, S3)</li>
+                            <li class="flex items-center"><i class="fas fa-terminal mr-3 text-xl accent-color"></i> Linux & Shell Script</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Projetos -->
+        <section id="projetos" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-12">Projetos em Destaque<span class="accent-color">.</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projeto 1 -->
+                    <div class="card-aura overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/64ffda?text=Projeto+1" alt="Imagem do Projeto 1" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Sistema de E-commerce</h3>
+                            <p class="text-sm text-slate-400 mb-4">Plataforma completa de e-commerce com carrinho, pagamentos e painel de admin.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">Node.js</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">PostgreSQL</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-accent hover:underline">Ver ao Vivo <i class="fas fa-external-link-alt ml-1"></i></a>
+                                <a href="#" class="text-accent hover:underline">Ver Código <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Projeto 2 -->
+                    <div class="card-aura overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/64ffda?text=Projeto+2" alt="Imagem do Projeto 2" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Dashboard de Análise</h3>
+                            <p class="text-sm text-slate-400 mb-4">Dashboard interativo para visualização de dados de vendas em tempo real.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">Vue.js</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">Python</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">MongoDB</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-accent hover:underline">Ver ao Vivo <i class="fas fa-external-link-alt ml-1"></i></a>
+                                <a href="#" class="text-accent hover:underline">Ver Código <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Projeto 3 -->
+                    <div class="card-aura overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/64ffda?text=Projeto+3" alt="Imagem do Projeto 3" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">API para App Mobile</h3>
+                            <p class="text-sm text-slate-400 mb-4">API RESTful segura e performática para um aplicativo de rede social.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">Laravel</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">MySQL</span>
+                                <span class="bg-slate-700 text-xs px-2 py-1 rounded">Docker</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-accent hover:underline">Documentação <i class="fas fa-book ml-1"></i></a>
+                                <a href="#" class="text-accent hover:underline">Ver Código <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Contato -->
+        <section id="contato" class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-4">Vamos Construir Algo Incrível<span class="accent-color">.</span></h2>
+                <p class="max-w-2xl mx-auto mb-8 text-slate-400">
+                    Estou sempre aberto a novas oportunidades e desafios. Se você tem um projeto em mente, uma vaga de emprego, ou simplesmente quer trocar uma ideia, não hesite em me contatar.
+                </p>
+                <a href="mailto:seu-email@profissional.com" class="btn btn-primary inline-block">Diga um Olá!</a>
+
+                <div class="mt-12 flex justify-center space-x-6">
+                    <a href="#" class="text-2xl text-slate-400 hover:accent-color transition-colors"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-2xl text-slate-400 hover:accent-color transition-colors"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-2xl text-slate-400 hover:accent-color transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Rodapé -->
+    <footer class="py-6 text-center text-slate-500 text-sm">
+        <p>Projetado e construído por Clailton.</p>
+        <p>Inspirado em designs de alta performance.</p>
+    </footer>
+
+    <!-- Script para partículas animadas (particles.js) -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Configuração do Particles.js para criar a "aura"
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#64ffda" },
+                "shape": { "type": "circle", "stroke": { "width": 0, "color": "#000000" } },
+                "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+                "size": { "value": 3, "random": true, "anim": { "enable": false } },
+                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.1, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "grab": { "distance": 400, "line_linked": { "opacity": 1 } }, "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 }, "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 }, "remove": { "particles_nb": 2 } }
+            },
+            "retina_detect": true
+        });
+
+        // Script para menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
